@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 @Component
 public class AdminInitializer implements CommandLineRunner {
 
-    private final UserRepository repo;
+    private final UserRepository repo;//Bittu
     private final PasswordEncoder encoder;
 
     @Value("${admin.bootstrap.enabled:false}")
