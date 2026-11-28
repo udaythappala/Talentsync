@@ -1,0 +1,5 @@
+package com.talentsync.auth.service;
+
+public class EmailService {
+
+}

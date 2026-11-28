@@ -1,0 +1,1 @@
+package com.talentsync.recruitment.enums; public enum OutboxStatus { PENDING,PROCESSING,COMPLETED,FAILED }

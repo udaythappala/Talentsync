@@ -1,0 +1,3 @@
+package com.talentsync.auth;
+import org.junit.jupiter.api.Test; import static org.junit.jupiter.api.Assertions.*; import com.talentsync.auth.security.JwtUtil; import com.talentsync.auth.entity.User; import com.talentsync.auth.enums.Role;
+class JwtUtilTest { @Test void roundTrip(){byte[] bytes=new byte[32];new java.security.SecureRandom().nextBytes(bytes);var jwt=new JwtUtil(java.util.Base64.getEncoder().encodeToString(bytes),"talentsync-auth","talentsync-api",3600000);var u=new User();u.setUserId(1L);u.setEmail("test@example.com");u.setRole(Role.CANDIDATE);String token=jwt.generateToken(u);assertEquals(1L,jwt.extractUserId(token));assertEquals("CANDIDATE",jwt.extractRole(token));assertThrows(io.jsonwebtoken.JwtException.class,()->jwt.validateToken("invalid"));}}

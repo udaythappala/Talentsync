@@ -1,0 +1,1 @@
+package com.talentsync.recruitment.enums; public enum InterviewStatus { PENDING,SCHEDULED,COMPLETED,CANCELLED }

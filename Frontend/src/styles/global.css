@@ -1,0 +1,368 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #17233c;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fb;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-page {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(218, 228, 255, 0.6), transparent 31rem),
+    #f5f7fb;
+}
+
+.landing-nav {
+  padding: 1.65rem 0;
+}
+
+.landing-nav-content,
+.landing-nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.landing-nav-content {
+  justify-content: space-between;
+}
+
+.landing-nav-actions {
+  gap: 1.35rem;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: #17233c;
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.brand-lockup:hover {
+  color: #17233c;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #3158d8;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.nav-caption,
+.eyebrow,
+.section-label,
+.card-kicker {
+  letter-spacing: 0.12em;
+}
+
+.nav-caption {
+  color: #7d879b;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.landing-signin-link {
+  color: #52617d;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.landing-signin-link:hover {
+  color: #3158d8;
+}
+
+.landing-start-button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #dce2ec;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #2449c2;
+  font-size: 0.8rem;
+  font-weight: 680;
+}
+
+.landing-start-button:hover {
+  border-color: #2449c2;
+  background: #2449c2;
+  color: #fff;
+}
+
+.hero-section {
+  padding-top: clamp(4.5rem, 11vw, 8.5rem);
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.4rem;
+  color: #52617d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #32b79a;
+  box-shadow: 0 0 0 0.25rem rgba(50, 183, 154, 0.13);
+}
+
+.hero-section h1 {
+  max-width: 46rem;
+  margin: 0;
+  color: #17233c;
+  font-size: clamp(3.1rem, 7vw, 5.7rem);
+  font-weight: 760;
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+}
+
+.hero-section h1 span {
+  color: #3158d8;
+}
+
+.hero-copy {
+  max-width: 34rem;
+  margin: 1.7rem 0 1.9rem;
+  color: #69758b;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.15rem;
+  border-color: #3158d8;
+  border-radius: 0.7rem;
+  background: #3158d8;
+  box-shadow: 0 0.7rem 1.4rem rgba(49, 88, 216, 0.18);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.hero-button:hover {
+  border-color: #2449c2;
+  background: #2449c2;
+}
+
+.hero-card {
+  position: relative;
+  display: flex;
+  min-height: 24rem;
+  align-items: center;
+  overflow: hidden;
+  padding: 2.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, #1d2d55 0%, #263f82 58%, #3158d8 100%);
+  box-shadow: 0 2rem 4rem rgba(26, 48, 101, 0.2);
+  color: #fff;
+}
+
+.card-orbit {
+  position: absolute;
+  width: 19rem;
+  height: 19rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  top: -8rem;
+  right: -6rem;
+}
+
+.orbit-two {
+  right: -2rem;
+  bottom: -13rem;
+  width: 25rem;
+  height: 25rem;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  max-width: 20rem;
+}
+
+.card-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 1.4rem;
+}
+
+.card-kicker {
+  margin-bottom: 0.6rem;
+  color: #aebff8;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.hero-card h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.card-description {
+  margin: 0.8rem 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.location-chip {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 999px;
+  background: rgba(15, 29, 65, 0.37);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.68rem;
+}
+
+.intro-section {
+  padding-top: 1rem;
+  padding-bottom: 4.5rem;
+}
+
+.intro-rule {
+  height: 1px;
+  margin-bottom: 2rem;
+  background: #dfe4ee;
+}
+
+.section-label {
+  margin: 0;
+  color: #7d879b;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.intro-copy {
+  max-width: 40rem;
+  margin: 0;
+  color: #34425e;
+  font-size: clamp(1.15rem, 2.3vw, 1.6rem);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  line-height: 1.55;
+}
+
+.landing-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-top: 1px solid #dfe4ee;
+  color: #7d879b;
+  font-size: 0.75rem;
+}
+
+.landing-footer span:first-child {
+  color: #52617d;
+  font-weight: 650;
+}
+
+@media (max-width: 575.98px) {
+  .landing-nav {
+    padding: 1.1rem 0;
+  }
+
+  .nav-caption {
+    display: none;
+  }
+
+  .landing-nav-actions {
+    gap: 0.65rem;
+  }
+
+  .landing-signin-link {
+    font-size: 0.75rem;
+  }
+
+  .landing-start-button {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .hero-section {
+    padding-top: 3.75rem;
+  }
+
+  .eyebrow {
+    align-items: flex-start;
+    font-size: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .hero-copy {
+    font-size: 0.97rem;
+  }
+
+  .hero-card {
+    min-height: 21rem;
+    padding: 1.7rem;
+  }
+
+  .location-chip {
+    right: 0.8rem;
+    bottom: 0.8rem;
+    font-size: 0.6rem;
+  }
+
+  .landing-footer {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}

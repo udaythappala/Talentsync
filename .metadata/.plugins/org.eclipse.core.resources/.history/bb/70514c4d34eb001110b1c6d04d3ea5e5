@@ -1,0 +1,5 @@
+package com.talentsync.auth.config;
+
+public class AsyncConfig {
+
+}

@@ -1,0 +1,1 @@
+package com.talentsync.recruitment.dto; import jakarta.validation.constraints.*; import java.time.*; import com.talentsync.recruitment.enums.*; public record ApplicationResponse(Long applicationId,Long jobId,Long candidateId,Long recruiterId,String status) {}

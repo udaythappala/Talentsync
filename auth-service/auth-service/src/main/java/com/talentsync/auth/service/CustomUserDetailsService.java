@@ -1,0 +1,3 @@
+package com.talentsync.auth.service;
+import com.talentsync.auth.repository.UserRepository; import org.springframework.stereotype.Service; import org.springframework.security.core.userdetails.*;
+@Service public class CustomUserDetailsService implements UserDetailsService {private final UserRepository repo; public CustomUserDetailsService(UserRepository repo){this.repo=repo;} public UserDetails loadUserByUsername(String email){var u=repo.findByEmailIgnoreCase(email).orElseThrow(()->new UsernameNotFoundException("Invalid credentials"));return User.withUsername(u.getEmail()).password(u.getPassword()).roles(u.getRole().name()).build();}}

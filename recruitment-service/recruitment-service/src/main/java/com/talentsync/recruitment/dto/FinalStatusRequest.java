@@ -1,0 +1,1 @@
+package com.talentsync.recruitment.dto; import jakarta.validation.constraints.*; import java.time.*; import com.talentsync.recruitment.enums.*; public record FinalStatusRequest(@NotNull FinalStatus finalStatus,@Size(max=4000) String feedback) {}

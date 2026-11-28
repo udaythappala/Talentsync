@@ -1,0 +1,11 @@
+package com.talentsync.gateway.config;
+import org.springframework.context.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.annotation.Order;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.reactive.*;
+import java.util.*;
+@Configuration
+public class CorsConfig {
+ @Bean @Order(-200) CorsWebFilter cors(@Value("${gateway.cors.origins:}") String origins){var c=new CorsConfiguration();c.setAllowedOrigins(Arrays.stream(origins.split(",")).map(String::trim).filter(s->!s.isEmpty()).toList());c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type"));c.setExposedHeaders(List.of("X-Correlation-Id","X-Service-Instance"));var source=new UrlBasedCorsConfigurationSource();source.registerCorsConfiguration("/api/**",c);return new CorsWebFilter(source);}
+}

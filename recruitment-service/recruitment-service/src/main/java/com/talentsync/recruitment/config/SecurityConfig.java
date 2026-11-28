@@ -1,0 +1,78 @@
+package com.talentsync.recruitment.config;
+
+import com.talentsync.recruitment.security.*;
+
+import org.springframework.context.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtUtil jwt,
+            @Value("${internal.service.token}") String token)
+            throws Exception {
+
+        return http
+                .csrf(c -> c.disable())
+
+                .sessionManagement(s -> s.sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS))
+
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(
+                                new JwtAuthenticationEntryPoint())
+                        .accessDeniedHandler(
+                                new CustomAccessDeniedHandler()))
+
+                .authorizeHttpRequests(a -> a
+
+                        .requestMatchers("/internal/**")
+                        .hasRole("INTERNAL")
+
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html")
+                        .permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/recruitment/admin",
+                                "/api/recruitment/admin/**")
+                        .hasRole("ADMIN")
+
+                        .requestMatchers(
+                                "/api/recruitment/admin",
+                                "/api/recruitment/admin/**")
+                        .denyAll()
+
+                        .requestMatchers(
+                                "/api/recruitment/**",
+                                "/api/recruitment")
+                        .hasAnyRole("RECRUITER", "CANDIDATE")
+
+                        .anyRequest()
+                        .denyAll())
+
+                .addFilterBefore(
+                        new JwtAuthenticationFilter(jwt),
+                        UsernamePasswordAuthenticationFilter.class)
+
+                .addFilterBefore(
+                        new InternalAuthenticationFilter(token),
+                        JwtAuthenticationFilter.class)
+
+                .build();
+    }
+}

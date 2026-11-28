@@ -1,0 +1,1 @@
+package com.talentsync.recruitment.enums; public enum FinalStatus { PENDING,SELECTED,REJECTED,OFFERED }
